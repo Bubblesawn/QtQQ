@@ -1,0 +1,278 @@
+/* 全局字体设置 */
+* {
+    font-family: Microsoft YaHei;   /* 使用微软雅黑字体，界面更清晰 */
+}
+
+/* 主窗口背景（仿 QQ 主面板） */
+Widget#CCMainWindowClass {
+    /* 背景白色 + 渐变，避免纯白太单调 */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #f5faff,
+                                stop:1 #ffffff);
+    border: 1px solid #d0d0d0;      /* 柔和的边框 */
+    border-radius: 6px;             /* 圆角，显得不呆板 */
+    /* 注：Qt 默认不支持 box-shadow，要阴影需 QGraphicsDropShadowEffect */
+}
+
+/* ---------------- 顶部按钮区 ---------------- */
+
+/* 占位按钮1（勋章墙） */
+QPushButton#placehold1 {
+    background-image: url(:Resources/MainWindow/medalwall_ani.png);
+    background-repeat: no-repeat;
+    background-color:transparent;
+}
+QPushButton#placehold1:hover {
+    background-image: url(:Resources/MainWindow/btn_medalwall_dark.png);
+}
+QPushButton#placehold1:pressed {
+    background-image: url(:Resources/MainWindow/btn_medalwall_dark.png);
+}
+
+/* 占位按钮2（帐号保护） */
+QPushButton#placehold2 {
+    background-image: url(:Resources/MainWindow/AccProt_disable.png);
+    background-repeat: no-repeat;
+    background-position: 50% 0;  /* 居中对齐 */
+    background-color:transparent;
+}
+QPushButton#placehold2:hover {
+    background-image: url(:Resources/MainWindow/BriAni_3.png);
+    background-color: rgba(255, 255, 255, 20); /* 半透明高亮 */
+}
+QPushButton#placehold2:pressed {
+    background-image: url(:Resources/MainWindow/BriAni_3.png);
+    background-color: rgba(255, 255, 255, 50); /* 更深的点击效果 */
+}
+
+/* 窗口最小化按钮 */
+QPushButton#sysmin {
+    border-image: url(:Resources/MainWindow/btn_mini_normal.gft.png);
+}
+QPushButton#sysmin:hover {
+    border-image: url(:Resources/MainWindow/btn_mini_highlight.gft.png);
+}
+QPushButton#sysmin:pressed {
+    border-image: url(:Resources/MainWindow/btn_mini_down.gft.png);
+}
+
+/* 窗口关闭按钮 */
+QPushButton#sysclose {
+    border-image: url(:Resources/MainWindow/btn_close_normal.gft.png);
+}
+QPushButton#sysclose:hover {
+    border-image: url(:Resources/MainWindow/btn_close_highlight.gft.png);
+}
+QPushButton#sysclose:pressed {
+    border-image: url(:Resources/MainWindow/btn_close_down.gft.png);
+}
+
+/* 标题栏图标 */
+QLabel#titleIcon {
+    background-image: url(:Resources/MainWindow/qqlogoclassic.png);
+}
+
+/* ---------------- 公共按钮（带边框属性） ---------------- */
+QPushButton[hasborder = true] {
+    background-color:transparent;
+}
+QPushButton[hasborder = true]:hover {
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton[hasborder = true]:pressed {
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* ---------------- 滚动条样式 ---------------- */
+QScrollBar {
+    background: #ffffff;
+    width: 6px;
+}
+QScrollBar::handle {
+    background:#cccccc;
+    border-radius:3px;
+    width: 6px;
+}
+QScrollBar::sub-line {
+    background:transparent;
+}
+QScrollBar::add-line {
+    background:transparent;
+}
+
+/* ---------------- 编辑框样式 ---------------- */
+
+/* 顶部签名输入框 */
+QLineEdit#lineEdit {
+    background-color:transparent;
+    text-align:center;
+}
+QLineEdit#lineEdit:hover {
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+    padding-left:-2px; /* 调整文字位置 */
+}
+QLineEdit#lineEdit:focus {
+    border-image:url(:Resources/MainWindow/edit.png);
+    border-width:2px;
+    padding-left:-2px;
+}
+
+/* 搜索栏容器 */
+QWidget#searchWidget {
+    background-color:rgba(22, 154, 218, 50);  /* 淡蓝色背景 */
+}
+/* 搜索输入框 */
+QLineEdit#searchLineEdit {
+    background-color:transparent;
+}
+/* 搜索按钮 */
+QPushButton#searchBtn {
+    border-image:url(:Resources/MainWindow/search/search_icon.png);
+}
+
+/* ---------------- 底部工具栏按钮 ---------------- */
+
+/* 底部按钮1（菜单） */
+QPushButton#bottomBtn1 {
+    border-image:url(:Resources/MainWindow/bottom/menu_btn_normal.png);
+}
+QPushButton#bottomBtn1:hover {
+    background-image:url(:Resources/MainWindow/bottom/menu_btn_highlight.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn1:pressed {
+    background-image:url(:Resources/MainWindow/bottom/menu_btn2_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮2（工具） */
+QPushButton#bottomBtn2 {
+    border-image:url(:Resources/MainWindow/bottom/tools.png);
+}
+QPushButton#bottomBtn2:hover {
+    background-image:url(:Resources/MainWindow/bottom/tools_hover.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn2:pressed {
+    background-image:url(:Resources/MainWindow/bottom/tools_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮3（消息） */
+QPushButton#bottomBtn3 {
+    border-image:url(:Resources/MainWindow/bottom/message.png);
+}
+QPushButton#bottomBtn3:hover {
+    background-image:url(:Resources/MainWindow/bottom/message_highlight.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn3:pressed {
+    background-image:url(:Resources/MainWindow/bottom/message_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮4（收藏夹） */
+QPushButton#bottomBtn4 {
+    border-image:url(:Resources/MainWindow/bottom/mycollection_mainpanel.png);
+}
+QPushButton#bottomBtn4:hover {
+    background-image:url(:Resources/MainWindow/bottom/myCollection_mainpanel_hover.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn4:pressed {
+    background-image:url(:Resources/MainWindow/bottom/myCollection_mainpanel_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮5（文件管理） */
+QPushButton#bottomBtn5 {
+    border-image:url(:Resources/MainWindow/bottom/filemanager.png);
+}
+QPushButton#bottomBtn5:hover {
+    background-image:url(:Resources/MainWindow/bottom/filemanager_hover.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn5:pressed {
+    background-image:url(:Resources/MainWindow/bottom/filemanager_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮6（查找） */
+QPushButton#bottomBtn6 {
+    border-image:url(:Resources/MainWindow/bottom/find.png);
+}
+QPushButton#bottomBtn6:hover {
+    background-image:url(:Resources/MainWindow/bottom/find_hover.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn6:pressed {
+    background-image:url(:Resources/MainWindow/bottom/find_down.png);
+    background-position:center;
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* 底部按钮7（最后一个，未定义功能） */
+QPushButton#bottomBtn7 {
+    background-color:transparent;
+}
+QPushButton#bottomBtn7:hover {
+    border-image:url(:Resources/MainWindow/2014_btn_hover.gft.png);
+    border-width:2px;
+}
+QPushButton#bottomBtn7:pressed {
+    border-image:url(:Resources/MainWindow/2014_btn_down.gft.png);
+    border-width:2px;
+}
+
+/* ---------------- 联系人列表 ---------------- */
+QTreeView {
+    border-style:none;  /* 去掉边框 */
+}
+QTreeView::item {
+    color:rgba(255, 255, 255, 0); /* 默认文字透明（避免显示） */
+}
+/* 选中状态（激活时） */
+QTreeView::item:selected:active {
+    background-color: rgba(135, 206, 250, 153);
+}
+/* 非激活选中 / 鼠标悬停 */
+QTreeView::item:selected:!active,
+QTreeView::item:hover {
+    background-color: rgba(135, 206, 250, 50);
+}
+
+/* ---------------- 用户信息区 ---------------- */
+QLabel#userName {
+    font-size:14px;
+    color:#000000;
+}
+QLabel#signName {
+    font-size:12px;
+    color:#808080;
+}
